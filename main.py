@@ -19,9 +19,17 @@ def main():
     assert 1 <= len(text) <= 140, f"line is {len(text)} chars, must be 1-140"
     assert text.strip(), "line must not be only whitespace"
     # Self-check: one line, programmer-recognisable, turn on the last words.
+    # Revised: the setup must not announce the laugh, and no word may be
+    # dead weight — the punch word appears exactly once, at the very end.
     assert "47 tests" in text and "test 48" in text, "must carry the numbers"
+    assert "Friday" in text and "production" in text, "must be a recognisable scene"
+    assert " \u2014 " in text, "turn must pivot on the em-dash"
+    assert text.count("flaky") == 1, "punch word must appear exactly once"
     assert text.rstrip(".").endswith("as 'flaky'"), "punchline must land last"
     assert text.count(".") == 1 and text.endswith("."), "must be one line"
+    assert "(" not in text and "i.e." not in text, "no footnote or explanation"
+    assert not any(w in text.lower().split() for w in ("very", "really", "actually")), \
+        "no filler words: every word must work"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
